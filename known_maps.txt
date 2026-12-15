@@ -125,9 +125,25 @@ DEV_Q_NIGHT
 DEV_Q_NIGHT_SKM
 
 # Juno Beach
-# GS: 20
+# GS: 20, 22
 DEV_P
 DEV_P_Morning
 DEV_P_Night
 DEV_P_SKM_Day
 DEV_P_SKM_Night
+
+# Lake Balaton
+# GS: 23
+DEV_R
+DEV_R_CON_Day
+DEV_R_DAWN_SKM
+DEV_R_Dawn
+DEV_R_DAY_SKM_BLT
+DEV_R_DUSK_SKM
+DEV_R_DUSK
+DEV_R_OffensiveGER_Dawn
+DEV_R_OffensiveGER_Day
+DEV_R_OffensiveGER_Dusk
+DEV_R_OffensiveRUS_Dawn
+DEV_R_OffensiveRUS_Day
+DEV_R_OffensiveRUS_Dusk
