@@ -1,25 +1,32 @@
 {
   "name": "hll-server-browser-socket",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "Queries steam for HLL:WW2 servers providing a websocket to access data",
   "engines": {
-    "node": "22.x"
+    "node": "26.x"
   },
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "start": "node -r dotenv/config server.mjs"
-  },
+  "main": "src/server.mjs",
   "type": "module",
-  "keywords": [],
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "dev": "node --watch --env-file-if-exists=.env src/server.mjs",
+    "test": "node --env-file-if-exists=.env --test",
+    "test:coverage": "node --env-file-if-exists=.env --test --experimental-test-coverage",
+    "refresh-ranges": "node --env-file-if-exists=.env src/gsp/refresh-ranges.mjs"
+  },
+  "keywords": [
+    "youtube",
+    "youtube-api",
+    "proxy"
+  ],
   "author": "mattwright324",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
-    "express": "^4.21.2",
-    "socket.io": "^4.8.1",
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4",
     "node-cache": "^5.1.2",
     "steam-server-query": "^1.1.3",
-    "moment": "^2.30.1",
-    "dotenv": "^16.4.7",
-    "pg": "^8.13.1"
+    "moment": "^2.31.0",
+    "pg": "^8.23.1"
   }
 }

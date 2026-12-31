@@ -66,7 +66,9 @@ DEV_R_OVERCAST_SKM
 # GS: 12
 Remagen
 Remagen_N
-# DEV_J
+DEV_J
+DEV_J_SKM_Day
+DEV_J_SKM_Night
 
 # GS: 13
 Kharkov
@@ -114,6 +116,7 @@ DEV_O_Dusk
 DEV_O_DUSK_SKM
 DEV_O_Morning
 DEV_O_MORNING_SKM
+DEV_O_Conquest
 
 # Smolensk
 # GS: 19
@@ -123,6 +126,7 @@ DEV_Q_DUSK
 DEV_Q_DUSK_SKM
 DEV_Q_NIGHT
 DEV_Q_NIGHT_SKM
+smolensk_conquest_day
 
 # Juno Beach
 # GS: 20, 22
@@ -131,6 +135,8 @@ DEV_P_Morning
 DEV_P_Night
 DEV_P_SKM_Day
 DEV_P_SKM_Night
+DEV_P_Conquest
+DEV_P_SKM_Morning
 
 # Lake Balaton
 # GS: 23
@@ -147,3 +153,8 @@ DEV_R_OffensiveGER_Dusk
 DEV_R_OffensiveRUS_Dawn
 DEV_R_OffensiveRUS_Day
 DEV_R_OffensiveRUS_Dusk
+
+# Seelow Heights
+# GS: 24
+# DEV_S
+# ...

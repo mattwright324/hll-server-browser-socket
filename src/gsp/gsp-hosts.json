@@ -1,0 +1,141 @@
+{
+  "_comment": [
+    "Classification signals for server enrichment (host-lookup.mjs / host-ranges.mjs).",
+    "gspZones: PTR zones a GSP controls its reverse DNS for - near-authoritative, checked first.",
+    "providerZones: datacenter PTR patterns - identify the box, never the GSP renting it.",
+    "ipRanges: registry queries keeping each GSP's IP table dynamic (see src/host-ranges.mjs).",
+    "'gspId' is the stable client bucket identity, 'gsp' the display name;",
+    "'until' (YYYY-MM-DD, UTC) expires a rule automatically."
+  ],
+  "gspZones": [
+    {
+      "zone": "low.ms",
+      "gspId": "Low.MS",
+      "gsp": "Low.MS",
+      "note": "Owns reverse zone *.network.low.ms, incl. leased Hetzner space"
+    },
+    {
+      "zone": "qonzer.net",
+      "gspId": "Qonzer",
+      "gsp": "Qonzer (retired)",
+      "until": "2027-02-28",
+      "note": "Liquidation 2026-12-31; migrating customers get a NEW IP at a new GSP, so qonzer.net PTRs are authoritative only while they exist"
+    }
+  ],
+  "providerZones": [
+    {
+      "match": {
+        "suffix": "clients.your-server.de"
+      },
+      "provider": "Hetzner"
+    },
+    {
+      "match": {
+        "suffix": "contaboserver.net"
+      },
+      "provider": "Contabo"
+    },
+    {
+      "match": {
+        "suffix": "static.reverse.lstn.net"
+      },
+      "provider": "Limestone Networks"
+    },
+    {
+      "match": {
+        "suffix": "static.servernet.net"
+      },
+      "provider": "ServerNet Internet"
+    },
+    {
+      "match": {
+        "pattern": "\\.ip-\\d+-\\d+-\\d+\\.eu$"
+      },
+      "provider": "OVH"
+    },
+    {
+      "match": {
+        "suffix": "baremetal.zare.com"
+      },
+      "provider": "Zare"
+    }
+  ],
+  "ipRanges": [
+    {
+      "gsp": "G-Portal",
+      "gspId": "G-Portal",
+      "queries": [
+        {
+          "whois": {
+            "host": "whois.ripe.net",
+            "query": "-i mnt-by MNT-GPORTAL"
+          }
+        },
+        {
+          "whois": {
+            "host": "whois.ripe.net",
+            "query": "-i mnt-lower MNT-GPORTAL"
+          }
+        },
+        {
+          "whois": {
+            "host": "whois.ripe.net",
+            "query": "-i mnt-routes MNT-GPORTAL"
+          }
+        },
+        {
+          "asn": 56876
+        }
+      ],
+      "note": "Some blocks (e.g. 45.137.244.0/23) are mnt-by W2O-MNT with mnt-lower MNT-GPORTAL, hence the three queries"
+    },
+    {
+      "gsp": "Streamline",
+      "gspId": "Streamline",
+      "queries": [
+        {
+          "whois": {
+            "host": "whois.apnic.net",
+            "query": "-i mnt-by MAINT-GSLNETWORKS-AU"
+          }
+        },
+        {
+          "asn": 137409
+        }
+      ],
+      "note": "GSL Networks (Streamline Servers); AS137409 announces the bulk of their registered space"
+    },
+    {
+      "gsp": "Low.MS",
+      "gspId": "Low.MS",
+      "queries": [
+        {
+          "whois": {
+            "host": "whois.ripe.net",
+            "query": "-i mnt-by mnt-uk-swiftpingltd-1"
+          }
+        }
+      ],
+      "note": "Swiftping Ltd (Low.MS). No ASN of its own - leases upstream space (Psychz, CustodianDC, Servers.com), so registration is the only reliable signal"
+    },
+    {
+      "gsp": "Nitrado",
+      "gspId": "Nitrado",
+      "queries": [
+        {
+          "whois": {
+            "host": "whois.ripe.net",
+            "query": "-i mnt-by MNT-MARBIS"
+          }
+        },
+        {
+          "asn": 44066
+        },
+        {
+          "asn": 199610
+        }
+      ],
+      "note": "Marbis GmbH (Nitrado); announced prefixes of AS199610 plus legacy AS44066"
+    }
+  ]
+}
